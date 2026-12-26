@@ -13,7 +13,11 @@ It is a single-page static site with no build step, no frameworks and no externa
 | --- | --- |
 | `index.html` | The whole page: hero, what we do, how we work, why Brekka, team, contact, footer |
 | `styles.css` | All styling, including the responsive layout |
+| `team.html` | The team page: why these three, the experience matrix, each person's career |
+| `work.html` | Current engagements and Agent OS, for investors. Unlisted: no link points to it and it carries `noindex` |
 | `script.js` | Mobile menu and the header hairline on scroll |
+| `i18n.js` | Language switching and the language picker |
+| `i18n/zh-Hant.js`, `i18n/vi.js`, `i18n/th.js` | Translations: Traditional Chinese, Vietnamese, Thai |
 | `favicon.svg` | The "B" mark, and the source for the icon files below |
 | `favicon.ico`, `favicon-32.png`, `favicon-192.png` | Icon fallbacks for browsers that do not use the SVG |
 | `apple-touch-icon.png` | iOS home-screen icon, 180 × 180 |
@@ -42,6 +46,21 @@ The hero diagram, the method timeline and the social image share one visual gram
 Copper is reserved for this path and milestone, the section markers, and link and button hover. It is not used as decoration. The same note sits at the top of `styles.css`, along with the type roles (serif display for H1/H2 and the names in Team, sans semibold for titles, sans regular for prose, mono for labels).
 
 The hero diagram exists twice in `index.html`: a detailed plate for wider screens and a simplified one with larger labels at 760px and below. CSS displays exactly one, so only one is exposed to assistive technology. Change both when the diagram changes.
+
+## Languages
+
+The site is written in English in the HTML. `i18n.js` adds a language picker to the navigation and the footer and swaps the text in place for Traditional Chinese, Vietnamese or Thai. The choice is remembered in the browser; a first visit follows the browser's language. A link can force a language with `?lang=zh-Hant`, `?lang=vi`, `?lang=th` or `?lang=en`.
+
+Each translation file maps the English text of one element to its translation. Child elements appear as numbered tags, and the translation must keep the same tags:
+
+```text
+"Or write to <1>hello@brekka.ai</1>": "或來信 <1>hello@brekka.ai</1>"
+```
+
+- **Changing English copy** changes its key, so the old translation stops matching and that element shows in English until the three language files are updated.
+- **Listing the keys**: open any page with `?i18n-keys` to see every key on it.
+- **Anything without a translation stays in English.** Names, figures and brand names are left out of the language files on purpose. Mark text that must never be translated with `translate="no"`.
+- Search engines index the English text only. If translated pages need to rank, they have to become separate HTML files.
 
 ## Behaviour without JavaScript
 
