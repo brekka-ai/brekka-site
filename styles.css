@@ -1048,3 +1048,358 @@ h4 {
   .nav-ready .site-nav a:not(.button) { display: inline; padding: 0; font-size: 0.95rem; border: 0; }
   .plate { filter: none; }
 }
+
+/* ==========================================================================
+   Team page (team.html)
+   Built from the home page's parts: the hero grid, the ruled three-column
+   pattern, the dark panel and the team medallion. New here: the origin plate,
+   the experience matrix, the profile with a dated career list, and the
+   closing call to action. No copper beyond the section markers.
+   ========================================================================== */
+
+.site-nav a[aria-current="page"] { color: var(--ink); background-size: 100% 2px; }
+
+/* Origin plate: a type-only list on the night ground. Not a diagram. */
+.origin {
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--night);
+  color: var(--night-text);
+  border-radius: 24px;
+  box-shadow: 0 30px 40px -18px rgba(20, 23, 26, 0.35);
+}
+.origin-cap {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--night-soft);
+}
+.origin-list + .origin-cap { margin-top: 30px; }
+.origin-list li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--night-rule);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--night-soft);
+}
+.origin-who { font-weight: 600; color: var(--night-text); }
+
+/* Experience matrix: a real table. Rows are kinds of work, columns are people. */
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+}
+.matrix th,
+.matrix td {
+  padding: 22px 28px 22px 0;
+  border-bottom: 1px solid var(--rule-strong);
+  text-align: left;
+  vertical-align: top;
+}
+.matrix th:last-child,
+.matrix td:last-child { padding-right: 0; }
+.matrix thead th {
+  padding-block: 18px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.matrix tbody th {
+  width: 16%;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.matrix td {
+  width: 28%;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Profiles: summary on the left, dated career on the right. */
+.profiles { border-top: 1px solid var(--ink); }
+.profile {
+  --avatar: clamp(72px, 7vw, 84px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px clamp(32px, 6vw, 88px);
+  align-items: start;
+  padding-block: clamp(36px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.profile:last-child { padding-bottom: 0; border-bottom: 0; }
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 28px);
+  margin-bottom: 22px;
+}
+.profile-head .team-avatar { flex: none; }
+
+.career { border-top: 1px solid var(--rule-strong); }
+.career li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.career li:last-child { border-bottom: 0; }
+.career-when {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+.career strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Markets: the Why pattern with four columns. */
+.why-grid.markets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.markets .why-item h3 { margin-top: 0; }
+
+/* Closing call to action. */
+.cta h2 { max-width: 24ch; }
+.cta .section-lede { margin-top: 22px; }
+
+/* Home page: link from the Team section to this page. */
+.team-more { margin-top: clamp(28px, 3.5vw, 44px); }
+
+@media (max-width: 960px) {
+  .profile { grid-template-columns: minmax(0, 1fr); }
+  .why-grid.markets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  /* Matrix: one block per kind of work, each person's cell labelled. */
+  .matrix thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .matrix,
+  .matrix tbody,
+  .matrix tr,
+  .matrix th,
+  .matrix td { display: block; width: auto; }
+  .matrix tr { padding-block: 22px; border-bottom: 1px solid var(--rule-strong); }
+  .matrix tbody th,
+  .matrix td { padding: 0; border: 0; }
+  .matrix td { margin-top: 14px; }
+  .matrix td::before {
+    content: attr(data-who);
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .profile { --avatar: 60px; padding-block: 28px; }
+  .career li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .why-grid.markets { grid-template-columns: minmax(0, 1fr); }
+  .cta .contact-actions .button { width: 100%; }
+}
+
+/* ==========================================================================
+   Current work page (work.html)
+   Reuses the origin plate, the profile layout (as engagements) and the dark
+   panel. New here: the stack figure, applications over one platform.
+   ========================================================================== */
+
+.origin-wide .origin-list li { grid-template-columns: 6.75rem minmax(0, 1fr); }
+
+.profile-main .label { margin-bottom: 12px; }
+.engagement-sum { margin-top: 20px; }
+.career-when { font-variant-numeric: tabular-nums; }
+
+.stack-apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.stack-app {
+  padding: clamp(20px, 2.4vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.stack-app .label { margin-bottom: 14px; color: var(--ink); }
+.stack-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 28px;
+  margin-top: 16px;
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 28px);
+  background: var(--night);
+  color: var(--night-soft);
+  border-radius: var(--radius);
+  font-size: 0.98rem;
+}
+.stack-base-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--night-text);
+}
+
+@media (max-width: 760px) {
+  .stack-apps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stack-base { margin-top: 12px; }
+}
+.os-grid { margin-top: clamp(40px, 5vw, 64px); }
+
+/* Figures band (team.html, work.html): four numbers under the hero. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(24px, 3.5vw, 48px);
+  margin-top: clamp(44px, 6vw, 80px);
+  padding-top: 26px;
+  border-top: 1px solid var(--ink);
+}
+.figure { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.figure dd {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums;
+}
+.figure dt {
+  margin-top: 12px;
+  max-width: 24ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Team strip on work.html: three compact entries above the closing button. */
+.team-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 3.5vw, 48px);
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+}
+.team-strip li {
+  --avatar: 64px;
+  display: grid;
+  grid-template-columns: var(--avatar) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.team-strip .team-avatar { grid-area: auto; }
+.team-strip .team-role { margin-top: 4px; }
+.team-strip p:not(.team-role) { margin-top: 8px; font-size: 0.95rem; color: var(--ink-soft); }
+
+@media (max-width: 960px) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Languages (i18n.js)
+   The picker is added by i18n.js, so it only exists when switching can work.
+   `.i18n-pending` is set by that script for a non-English start and is always
+   removed by it: on success, on failure, and after a short wait.
+   ========================================================================== */
+
+.i18n-pending main,
+.i18n-pending .site-nav,
+.i18n-pending .site-footer { visibility: hidden; }
+
+.lang { display: inline-block; }
+.lang select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 36px;
+  padding: 0 30px 0 14px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23454B51' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.lang select:hover { border-color: var(--ink); color: var(--ink); }
+.site-footer .lang { margin-top: 12px; }
+.site-footer .lang select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B4B9BE' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--night-rule);
+  color: var(--night-text);
+}
+.site-footer .lang select:hover { border-color: var(--night-text); }
+.site-footer .lang option { color: var(--ink); }
+
+/* Type adjustments per script. Thai and Vietnamese stack marks above and below
+   the line, and Chinese needs no negative tracking, so the tight display
+   leading set for English is relaxed. */
+:lang(zh-Hant) h1,
+:lang(zh-Hant) h2,
+:lang(zh-Hant) .team-name { line-height: 1.28; letter-spacing: 0; }
+:lang(zh-Hant) h2 { max-width: 15em; }
+:lang(zh-Hant) h3,
+:lang(zh-Hant) h4 { letter-spacing: 0; }
+:lang(zh-Hant) body { line-height: 1.75; }
+
+:lang(th) h1,
+:lang(th) h2,
+:lang(th) .team-name { line-height: 1.4; letter-spacing: 0; }
+:lang(th) h3,
+:lang(th) h4 { line-height: 1.5; letter-spacing: 0; }
+:lang(th) body { line-height: 1.8; }
+
+:lang(vi) h1,
+:lang(vi) h2,
+:lang(vi) .team-name { line-height: 1.22; }
+
+@media (max-width: 760px) {
+  .nav-ready .nav-lang { padding: 16px 0 6px; }
+}
+@media print {
+  .lang { display: none; }
+}
+
+/* Translated navigation labels are longer than the English ones. Keep the
+   wordmark on one line, tighten the row below 1100px, and below 980px leave the
+   picker to the footer (and to the menu on small screens). */
+.wordmark { flex: none; white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .header-inner { gap: 16px; }
+  .site-nav ul { gap: 14px; }
+  .site-nav a:not(.button) { font-size: 0.875rem; }
+  .site-nav .button-small { padding: 0 14px; font-size: 0.875rem; }
+  .lang select { min-height: 34px; padding: 0 26px 0 12px; font-size: 0.85rem; background-position: right 10px center; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .site-nav .nav-lang { display: none; }
+}
+
+/* Chinese headings: break at punctuation, not in the middle of a phrase. */
+:lang(zh-Hant) h1,
+:lang(zh-Hant) h2 { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(zh-Hant) h2 { max-width: 18em; }
