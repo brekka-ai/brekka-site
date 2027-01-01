@@ -14,7 +14,7 @@ It is a single-page static site with no build step, no frameworks and no externa
 | `index.html` | The whole page: hero, what we do, how we work, why Brekka, team, contact, footer |
 | `styles.css` | All styling, including the responsive layout |
 | `team.html` | The team page: why these three, the experience matrix, each person's career |
-| `work.html` | Current engagements and Agent OS, for investors. Unlisted: no link points to it and it carries `noindex` |
+| `work.html` | Current engagements and Brekka Kernel, for investors. Unlisted: no link points to it and it carries `noindex` |
 | `script.js` | Mobile menu and the header hairline on scroll |
 | `i18n.js` | Language switching and the language picker |
 | `i18n/zh-Hant.js`, `i18n/vi.js`, `i18n/th.js` | Translations: Traditional Chinese, Vietnamese, Thai |
